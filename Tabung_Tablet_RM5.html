@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Tabung Tablet" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Tabung Tablet RM5</title>
+  <style>
+    /* =====================================================================
+       Design Tokens & Warm Tactile iOS-Inspired Palette
+       ===================================================================== */
+    :root {
+      --bg: #f6f4ef;
+      --bg-elevated: rgba(255, 255, 255, 0.86);
+      --card: #ffffff;
+      --card-subtle: #faf8f4;
+      --ink: #132220;
+      --ink-muted: #576b67;
+      --line: rgba(19, 34, 32, 0.09);
+      --line-strong: rgba(19, 34, 32, 0.16);
+
+      --emerald: #0f766e;
+      --emerald-deep: #0b5a54;
+      --emerald-soft: #e6f4f1;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+
+      --shadow-sm: 0 2px 8px rgba(15, 34, 32, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 34, 32, 0.08);
+      --shadow-emerald: 0 10px 22px rgba(15, 118, 110, 0.24);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1413;
+        --bg-elevated: rgba(18, 30, 28, 0.84);
+        --card: #14211f;
+        --card-subtle: #192927;
+        --ink: #eef6f4;
+        --ink-muted: #98b0ab;
+        --line: rgba(238, 246, 244, 0.1);
+        --line-strong: rgba(238, 246, 244, 0.2);
+
+        --emerald: #14b8a6;
+        --emerald-deep: #0d9488;
+        --emerald-soft: rgba(20, 184, 166, 0.16);
+        --gold: #f59e0b;
+        --gold-soft: rgba(245, 158, 11, 0.18);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.16);
+
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+        --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.42);
+        --shadow-emerald: 0 10px 24px rgba(20, 184, 166, 0.24);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(15, 118, 110, 0.12), transparent 42%),
+        radial-gradient(circle at 92% 8%, rgba(217, 119, 6, 0.11), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+    }
+
+    /* =====================================================================
+       Sticky Top Header
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: calc(8px + env(safe-area-inset-top));
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-xl);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--emerald), var(--emerald-deep));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      box-shadow: var(--shadow-emerald);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 780;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 650;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .status-pill.warn {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* =====================================================================
+       Storage Warning Banner
+       ===================================================================== */
+    .storage-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.45;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .storage-banner.show {
+      display: flex;
+    }
+
+    /* =====================================================================
+       Hero Summary Card
+       ===================================================================== */
+    .hero {
+      margin-top: 14px;
+      padding: 20px;
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: var(--card-subtle);
+      border: 1px solid var(--line);
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-value {
+      margin-top: 5px;
+      font-size: clamp(19px, 3.8vw, 26px);
+      font-weight: 820;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-value.accent {
+      color: var(--emerald);
+    }
+
+    .metric-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-wrap {
+      margin-top: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .progress-pct {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--emerald);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-info {
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      text-align: right;
+    }
+
+    .progress-track {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), #10b981 65%, var(--gold));
+      transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .milestone {
+      font-size: 11px;
+      font-weight: 650;
+      text-align: center;
+      padding: 5px 6px;
+      border-radius: 999px;
+      background: var(--card-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--line);
+      transition: all 220ms ease;
+    }
+
+    .milestone.reached {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    /* =====================================================================
+       Quick Action Bar
+       ===================================================================== */
+    .actions {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 680;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 140ms ease, background 180ms ease, border-color 180ms ease;
+      min-height: 48px;
+    }
+
+    .btn:active {
+      transform: scale(0.965);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-deep));
+      color: #ffffff;
+      border: none;
+      font-size: 15.5px;
+      font-weight: 760;
+      padding: 16px 18px;
+      min-height: 54px;
+      box-shadow: var(--shadow-emerald);
+    }
+
+    .btn-primary.pulse {
+      animation: tapPulse 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes tapPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: rgba(185, 28, 28, 0.22);
+    }
+
+    .actions-secondary {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 540px) {
+      .actions-secondary {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .btn-compact {
+      padding: 11px 10px;
+      font-size: 13px;
+      min-height: 46px;
+    }
+
+    /* =====================================================================
+       Filter & Search Controls
+       ===================================================================== */
+    .controls {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 13px;
+      background: var(--card-subtle);
+      border: 1px solid var(--line);
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 180ms ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-group {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--card-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    /* =====================================================================
+       203-Day Grid
+       ===================================================================== */
+    .grid-section {
+      margin-top: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 8px;
+    }
+
+    .grid.compact {
+      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: 6px;
+    }
+
+    .tile {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 11px 6px;
+      min-height: 62px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 140ms ease, background 200ms ease, border-color 200ms ease;
+    }
+
+    .grid.compact .tile {
+      min-height: 46px;
+      padding: 6px 4px;
+      border-radius: 12px;
+    }
+
+    .tile:active {
+      transform: scale(0.93);
+    }
+
+    .tile .day-num {
+      font-size: 14px;
+      font-weight: 780;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .tile .day-amt {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .grid.compact .tile .day-amt {
+      display: none;
+    }
+
+    .tile.done {
+      background: linear-gradient(155deg, var(--emerald), var(--emerald-deep));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.22);
+    }
+
+    .tile.done .day-amt {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .tile.highlight {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px dashed var(--line-strong);
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       Toast & Confetti Layer
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 650;
+      box-shadow: var(--shadow-md);
+      transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 55;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -16px;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      animation: confettiFall var(--dur, 1.5s) cubic-bezier(0.22, 0.7, 0.35, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift, 0px), 102vh, 0) rotate(var(--rot, 540deg));
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       Modals / Bottom Sheets
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 16, 15, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      max-height: 86dvh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    textarea.input {
+      margin-top: 12px;
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .guide-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .guide-list li + li {
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       Footer
+       ===================================================================== */
+    .footer {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--card-subtle);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--emerald);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sticky Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">RM5</div>
+        <div style="min-width:0">
+          <h1>Tabung Tablet RM5</h1>
+          <p>Sasaran 203 Hari · RM5 / Hari · Jumlah RM1,015</p>
+        </div>
+      </div>
+      <button type="button" class="status-pill" id="storagePill" onclick="openGuideModal()" title="Status simpanan">
+        <span class="status-dot"></span>
+        <span id="storageLabel">Tersimpan</span>
+      </button>
+    </header>
+
+    <!-- Storage Fallback Warning Banner -->
+    <div class="storage-banner" id="storageBanner" role="status">
+      <div>
+        <strong>Mod storan terhad dikesan.</strong> Rekod mungkin tidak kekal selepas tutup. Gunakan <strong>Eksport / Salin</strong> ke Notes sebagai sandaran.
+      </div>
+      <button type="button" class="btn btn-compact" onclick="exportBackup()">Salin</button>
+    </div>
+
+    <!-- Hero Summary Card -->
+    <section class="hero" aria-label="Ringkasan Tabung">
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Duit Terkumpul</div>
+          <div class="metric-value accent" id="savedAmount">RM0</div>
+          <div class="metric-sub">Sasaran RM1,015</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Baki Sasaran</div>
+          <div class="metric-value" id="remainingAmount">RM1,015</div>
+          <div class="metric-sub" id="remainingDaysLabel">203 hari lagi</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Hari Ditanda</div>
+          <div class="metric-value" id="daysCount">0 / 203</div>
+          <div class="metric-sub" id="streakLabel">Streak: 0 hari</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span class="progress-pct" id="progressPct">0.0%</span>
+          <span class="progress-info" id="etaLabel">Anggaran siap: 203 hari lagi</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="203" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="milestones" aria-label="Penanda aras">
+          <div class="milestone" data-ms="25">25% · RM253.75</div>
+          <div class="milestone" data-ms="50">50% · RM507.50</div>
+          <div class="milestone" data-ms="75">75% · RM761.25</div>
+          <div class="milestone" data-ms="100">100% · RM1,015</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Action Bar -->
+    <section class="actions" aria-label="Tindakan pantas">
+      <button type="button" class="btn btn-primary" id="markNextBtn" onclick="markNextDay()">
+        <span>+</span>
+        <span id="markNextLabel">Tanda Hari Seterusnya</span>
+      </button>
+
+      <div class="actions-secondary">
+        <button type="button" class="btn btn-compact" id="undoBtn" onclick="undoLastDay()" disabled>
+          Undo Terakhir
+        </button>
+        <button type="button" class="btn btn-compact" onclick="openExportModal()">
+          Eksport / Salin
+        </button>
+        <button type="button" class="btn btn-compact" onclick="openImportModal()">
+          Import
+        </button>
+        <button type="button" class="btn btn-compact btn-danger" onclick="openResetModal()">
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section class="controls" aria-label="Kawalan paparan">
+      <div class="controls-row">
+        <div class="segmented" role="tablist" aria-label="Tapis hari">
+          <button type="button" class="seg-btn active" data-filter="all" onclick="setFilter('all')">Semua</button>
+          <button type="button" class="seg-btn" data-filter="todo" onclick="setFilter('todo')">Belum Ditanda</button>
+          <button type="button" class="seg-btn" data-filter="done" onclick="setFilter('done')">Sudah Ditanda</button>
+        </div>
+        <button type="button" class="btn btn-compact" id="compactBtn" onclick="toggleCompact()">
+          Mod Padat: Off
+        </button>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-group">
+          <input
+            type="number"
+            min="1"
+            max="203"
+            inputmode="numeric"
+            class="input"
+            id="jumpInput"
+            placeholder="Cari / lompat ke hari (1–203)"
+            onkeydown="if(event.key==='Enter') jumpToDay()"
+          />
+          <button type="button" class="btn btn-compact" onclick="jumpToDay()">Pergi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 203-Day Interactive Grid -->
+    <section class="grid-section" aria-label="Grid 203 Hari">
+      <div class="grid" id="daysGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        Tiada hari yang sepadan dengan penapis ini.
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>
+        Paling stabil bila dibuka sebagai pautan <strong>HTTPS</strong> di Safari lalu <strong>Add to Home Screen</strong>.
+      </div>
+      <button type="button" class="link-btn" onclick="openGuideModal()">Cara Simpan di iPhone</button>
+    </footer>
+  </div>
+
+  <!-- Confetti Layer -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Import Modal -->
+  <div class="modal-backdrop" id="importModal" onclick="backdropClose(event, 'importModal')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+      <h2 id="importTitle">Import Senarai Hari</h2>
+      <p>Tampal nombor hari dipisahkan koma atau ruang (contoh: <code>1, 2, 3, 5, 10</code>). Ini akan menggantikan tandaan semasa.</p>
+      <textarea class="input" id="importTextarea" placeholder="Contoh: 1, 2, 3, 4, 5"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-compact" onclick="closeModal('importModal')">Batal</button>
+        <button type="button" class="btn btn-compact btn-primary" style="grid-column:auto;min-height:42px;padding:10px 16px;" onclick="applyImport()">
+          Terapkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="exportModal" onclick="backdropClose(event, 'exportModal')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+      <h2 id="exportTitle">Eksport &amp; Sandaran</h2>
+      <p>Salin senarai hari ini ke <strong>Notes</strong> atau muat turun fail sandaran JSON/TXT.</p>
+      <textarea class="input" id="exportTextarea" readonly></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-compact" onclick="downloadBackupFile()">Muat Turun Sandaran</button>
+        <button type="button" class="btn btn-compact" onclick="copyExportText()">Salin Teks</button>
+        <button type="button" class="btn btn-compact" onclick="closeModal('exportModal')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two-Step Reset Modal -->
+  <div class="modal-backdrop" id="resetModal" onclick="backdropClose(event, 'resetModal')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <h2 id="resetTitle">Reset Semua Rekod?</h2>
+      <p id="resetDesc">Langkah 1/2: Semua tandaan hari (RM5/hari) akan dipadamkan. Tekan <strong>Teruskan</strong> untuk pengesahan kedua.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-compact" onclick="closeModal('resetModal')">Batal</button>
+        <button type="button" class="btn btn-compact btn-danger" id="resetConfirmBtn" onclick="confirmResetStep()">
+          Teruskan (1/2)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iPhone Guide Modal -->
+  <div class="modal-backdrop" id="guideModal" onclick="backdropClose(event, 'guideModal')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">Cara Simpan di iPhone</h2>
+      <ol class="guide-list">
+        <li>Muat naik fail HTML ini ke hos percuma (contoh: Netlify Drop atau GitHub Pages) untuk dapat pautan <strong>https://</strong>.</li>
+        <li>Buka pautan tersebut dalam <strong>Safari</strong>, tekan ikon <strong>Share</strong>, lalu pilih <strong>Add to Home Screen</strong>.</li>
+        <li>Setiap kali selesai menanda, tekan <strong>Eksport / Salin</strong> dan tampal ke <strong>Notes</strong> sebagai sandaran tambahan.</li>
+      </ol>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-compact" onclick="closeModal('guideModal')">Faham</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TOTAL_DAYS = 203;
+      const AMOUNT_PER_DAY = 5;
+      const TOTAL_GOAL = TOTAL_DAYS * AMOUNT_PER_DAY; // RM1,015
+      const STORAGE_KEY = 'tabung_tablet_rm5_v6';
+      const MILESTONES = [25, 50, 75, 100];
+
+      let state = {
+        completed: [],     // array of unique day numbers (1..203)
+        history: [],       // stack of actions for Undo: { day, prevDone }
+        compact: false,
+        celebrated: []     // milestones already celebrated in this run/cycle
+      };
+
+      let currentFilter = 'all';
+      let storageMode = 'localStorage';
+      let resetStep = 1;
+      let toastTimer = null;
+
+      // ===================================================================
+      // Resilient Persistence (localStorage -> window.name -> hash fallback)
+      // ===================================================================
+      function sanitizeDays(list) {
+        if (!Array.isArray(list)) return [];
+        const set = new Set();
+        for (const n of list) {
+          const num = Number(n);
+          if (Number.isInteger(num) && num >= 1 && num <= TOTAL_DAYS) {
+            set.add(num);
+          }
+        }
+        return Array.from(set).sort((a, b) => a - b);
+      }
+
+      function loadState() {
+        let parsed = null;
+
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            parsed = JSON.parse(raw);
+            storageMode = 'localStorage';
+          }
+        } catch (err) {
+          storageMode = 'fallback';
+        }
+
+        if (!parsed) {
+          try {
+            if (window.name && window.name.startsWith(STORAGE_KEY + ':')) {
+              parsed = JSON.parse(window.name.slice(STORAGE_KEY.length + 1));
+              storageMode = 'fallback';
+            }
+          } catch (_) {}
+        }
+
+        if (!parsed && window.location.hash && window.location.hash.includes('days=')) {
+          try {
+            const match = window.location.hash.match(/days=([0-9,]+)/);
+            if (match) {
+              parsed = { completed: match[1].split(',').map(Number) };
+              storageMode = 'fallback';
+            }
+          } catch (_) {}
+        }
+
+        if (parsed && typeof parsed === 'object') {
+          state.completed = sanitizeDays(parsed.completed);
+          state.history = Array.isArray(parsed.history) ? parsed.history.slice(-50) : [];
+          state.compact = Boolean(parsed.compact);
+          state.celebrated = Array.isArray(parsed.celebrated) ? parsed.celebrated : [];
+        }
+
+        // Probe localStorage writability
+        try {
+          const probe = '__tt_probe__';
+          window.localStorage.setItem(probe, '1');
+          window.localStorage.removeItem(probe);
+          if (storageMode !== 'fallback') storageMode = 'localStorage';
+        } catch (_) {
+          storageMode = 'fallback';
+        }
+
+        updateStorageUI();
+      }
+
+      function saveState() {
+        const payload = JSON.stringify({
+          completed: state.completed,
+          history: state.history.slice(-50),
+          compact: state.compact,
+          celebrated: state.celebrated
+        });
+
+        let savedLocal = false;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, payload);
+          savedLocal = true;
+          storageMode = 'localStorage';
+        } catch (_) {
+          storageMode = 'fallback';
+        }
+
+        try {
+          window.name = STORAGE_KEY + ':' + payload;
+        } catch (_) {}
+
+        if (!savedLocal) {
+          try {
+            const compactList = state.completed.join(',');
+            window.location.replace('#days=' + compactList);
+          } catch (_) {}
+        }
+
+        updateStorageUI();
+      }
+
+      function updateStorageUI() {
+        const pill = document.getElementById('storagePill');
+        const label = document.getElementById('storageLabel');
+        const banner = document.getElementById('storageBanner');
+
+        if (storageMode === 'localStorage') {
+          pill.classList.remove('warn');
+          label.textContent = 'Tersimpan';
+          banner.classList.remove('show');
+        } else {
+          pill.classList.add('warn');
+          label.textContent = 'Sandaran';
+          banner.classList.add('show');
+        }
+      }
+
+      // ===================================================================
+      // Calculations & UI Rendering
+      // ===================================================================
+      function formatRM(val) {
+        return 'RM' + Number(val).toLocaleString('ms-MY', {
+          minimumFractionDigits: Number.isInteger(val) ? 0 : 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function computeStreak(doneSet) {
+        let streak = 0;
+        for (let d = 1; d <= TOTAL_DAYS; d++) {
+          if (doneSet.has(d)) streak++;
+          else break;
+        }
+        return streak;
+      }
+
+      function renderSummary() {
+        const doneCount = state.completed.length;
+        const saved = doneCount * AMOUNT_PER_DAY;
+        const remaining = Math.max(0, TOTAL_GOAL - saved);
+        const remainingDays = TOTAL_DAYS - doneCount;
+        const pct = (doneCount / TOTAL_DAYS) * 100;
+        const doneSet = new Set(state.completed);
+        const streak = computeStreak(doneSet);
+
+        document.getElementById('savedAmount').textContent = formatRM(saved);
+        document.getElementById('remainingAmount').textContent = formatRM(remaining);
+        document.getElementById('remainingDaysLabel').textContent =
+          remainingDays === 0 ? 'Sasaran tercapai!' : `${remainingDays} hari lagi`;
+        document.getElementById('daysCount').textContent = `${doneCount} / ${TOTAL_DAYS}`;
+        document.getElementById('streakLabel').textContent = `Streak awal: ${streak} hari`;
+
+        document.getElementById('progressPct').textContent = `${pct.toFixed(1)}%`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+
+        const bar = document.getElementById('progressBar');
+        bar.setAttribute('aria-valuenow', String(doneCount));
+
+        const eta = document.getElementById('etaLabel');
+        if (doneCount === TOTAL_DAYS) {
+          eta.textContent = 'Tahniah! Tabung Tablet lengkap!';
+        } else {
+          const estDate = new Date();
+          estDate.setDate(estDate.getDate() + remainingDays);
+          const dateStr = estDate.toLocaleDateString('ms-MY', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          });
+          eta.textContent = `Anggaran siap: ${dateStr}`;
+        }
+
+        document.querySelectorAll('.milestone').forEach((el) => {
+          const ms = Number(el.dataset.ms);
+          el.classList.toggle('reached', pct >= ms);
+        });
+
+        const nextBtn = document.getElementById('markNextBtn');
+        const nextLabel = document.getElementById('markNextLabel');
+        const nextDay = findNextUnmarkedDay();
+        if (nextDay === null) {
+          nextBtn.disabled = true;
+          nextLabel.textContent = 'Semua 203 Hari Selesai';
+        } else {
+          nextBtn.disabled = false;
+          nextLabel.textContent = `Tanda Hari Seterusnya (Hari ${nextDay})`;
+        }
+
+        document.getElementById('undoBtn').disabled = state.history.length === 0;
+
+        const compactBtn = document.getElementById('compactBtn');
+        compactBtn.textContent = `Mod Padat: ${state.compact ? 'On' : 'Off'}`;
+        document.getElementById('daysGrid').classList.toggle('compact', state.compact);
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById('daysGrid');
+        const empty = document.getElementById('emptyState');
+        const doneSet = new Set(state.completed);
+
+        const frag = document.createDocumentFragment();
+        let visibleCount = 0;
+
+        for (let day = 1; day <= TOTAL_DAYS; day++) {
+          const isDone = doneSet.has(day);
+          if (currentFilter === 'todo' && isDone) continue;
+          if (currentFilter === 'done' && !isDone) continue;
+
+          visibleCount++;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile' + (isDone ? ' done' : '');
+          btn.dataset.day = String(day);
+          btn.setAttribute('aria-pressed', String(isDone));
+          btn.setAttribute('aria-label', `Hari ${day}, RM5, ${isDone ? 'sudah ditanda' : 'belum ditanda'}`);
+          btn.innerHTML = `<span class="day-num">${day}</span><span class="day-amt">RM5</span>`;
+          btn.addEventListener('click', () => toggleDay(day));
+          frag.appendChild(btn);
+        }
+
+        grid.innerHTML = '';
+        grid.appendChild(frag);
+        empty.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      function findNextUnmarkedDay() {
+        const doneSet = new Set(state.completed);
+        for (let d = 1; d <= TOTAL_DAYS; d++) {
+          if (!doneSet.has(d)) return d;
+        }
+        return null;
+      }
+
+      // ===================================================================
+      // Actions & Celebrations
+      // ===================================================================
+      function checkMilestones() {
+        const pct = (state.completed.length / TOTAL_DAYS) * 100;
+        for (const ms of MILESTONES) {
+          if (pct >= ms && !state.celebrated.includes(ms)) {
+            state.celebrated.push(ms);
+            launchConfetti();
+            showToast(`Tahniah! Anda capai ${ms}% sasaran Tabung Tablet!`);
+          }
+        }
+      }
+
+      function launchConfetti() {
+        const layer = document.getElementById('confettiLayer');
+        const colors = ['#0f766e', '#10b981', '#d97706', '#f59e0b', '#34d399', '#fef08a'];
+        for (let i = 0; i < 36; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.background = colors[i % colors.length];
+          piece.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+          piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+          piece.style.setProperty('--dur', (1.1 + Math.random() * 0.9) + 's');
+          layer.appendChild(piece);
+          setTimeout(() => piece.remove(), 2200);
+        }
+      }
+
+      window.toggleDay = function (day) {
+        const idx = state.completed.indexOf(day);
+        const wasDone = idx !== -1;
+
+        if (wasDone) {
+          state.completed.splice(idx, 1);
+          state.history.push({ day, prevDone: true });
+          showToast(`Hari ${day} dinyah-tanda`);
+        } else {
+          state.completed.push(day);
+          state.completed.sort((a, b) => a - b);
+          state.history.push({ day, prevDone: false });
+          showToast(`Hari ${day} ditanda (+RM5)`);
+        }
+
+        checkMilestones();
+        saveState();
+        renderSummary();
+        renderGrid();
+      };
+
+      window.markNextDay = function () {
+        const nextDay = findNextUnmarkedDay();
+        if (nextDay === null) return;
+
+        const btn = document.getElementById('markNextBtn');
+        btn.classList.remove('pulse');
+        void btn.offsetWidth;
+        btn.classList.add('pulse');
+
+        toggleDay(nextDay);
+      };
+
+      window.undoLastDay = function () {
+        const last = state.history.pop();
+        if (!last) return;
+
+        const idx = state.completed.indexOf(last.day);
+        if (last.prevDone && idx === -1) {
+          state.completed.push(last.day);
+          state.completed.sort((a, b) => a - b);
+        } else if (!last.prevDone && idx !== -1) {
+          state.completed.splice(idx, 1);
+        }
+
+        saveState();
+        renderSummary();
+        renderGrid();
+        showToast(`Undo: Hari ${last.day} dikembalikan`);
+      };
+
+      window.setFilter = function (filter) {
+        currentFilter = filter;
+        document.querySelectorAll('.seg-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.filter === filter);
+        });
+        renderGrid();
+      };
+
+      window.toggleCompact = function () {
+        state.compact = !state.compact;
+        saveState();
+        renderSummary();
+      };
+
+      window.jumpToDay = function () {
+        const input = document.getElementById('jumpInput');
+        const day = Number(input.value);
+        if (!Number.isInteger(day) || day < 1 || day > TOTAL_DAYS) {
+          showToast('Masukkan nombor hari 1 hingga 203');
+          return;
+        }
+
+        if (currentFilter !== 'all') {
+          setFilter('all');
+        }
+
+        const tile = document.querySelector(`.tile[data-day="${day}"]`);
+        if (tile) {
+          tile.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          tile.classList.add('highlight');
+          setTimeout(() => tile.classList.remove('highlight'), 1400);
+        }
+      };
+
+      // ===================================================================
+      // Modals: Export, Import, Reset, Guide
+      // ===================================================================
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+
+      window.closeModal = function (id) {
+        document.getElementById(id).classList.remove('open');
+      };
+
+      window.backdropClose = function (event, id) {
+        if (event.target.id === id) closeModal(id);
+      };
+
+      window.openExportModal = function () {
+        const ta = document.getElementById('exportTextarea');
+        ta.value = state.completed.join(', ');
+        openModal('exportModal');
+      };
+
+      window.exportBackup = function () {
+        openExportModal();
+        copyExportText();
+      };
+
+      window.copyExportText = function () {
+        const ta = document.getElementById('exportTextarea');
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Senarai hari disalin ke papan klip');
+        } catch (_) {
+          showToast('Sila salin teks secara manual');
+        }
+      };
+
+      window.downloadBackupFile = function () {
+        const data = {
+          app: 'Tabung Tablet RM5',
+          version: 6,
+          totalDays: TOTAL_DAYS,
+          amountPerDay: AMOUNT_PER_DAY,
+          savedAmount: state.completed.length * AMOUNT_PER_DAY,
+          completed: state.completed,
+          exportedAt: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'tabung_tablet_rm5_sandaran.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Fail sandaran dimuat turun');
+      };
+
+      window.openImportModal = function () {
+        document.getElementById('importTextarea').value = state.completed.join(', ');
+        openModal('importModal');
+      };
+
+      window.applyImport = function () {
+        const raw = document.getElementById('importTextarea').value;
+        const tokens = raw.match(/\d+/g) || [];
+        const parsed = sanitizeDays(tokens.map(Number));
+
+        state.completed = parsed;
+        state.history = [];
+        state.celebrated = MILESTONES.filter((ms) => (parsed.length / TOTAL_DAYS) * 100 >= ms);
+
+        saveState();
+        renderSummary();
+        renderGrid();
+        closeModal('importModal');
+        showToast(`Diimport: ${parsed.length} hari (${formatRM(parsed.length * AMOUNT_PER_DAY)})`);
+      };
+
+      window.openResetModal = function () {
+        resetStep = 1;
+        document.getElementById('resetDesc').textContent =
+          'Langkah 1/2: Semua tandaan hari (RM5/hari) akan dipadamkan. Tekan Teruskan untuk pengesahan kedua.';
+        const btn = document.getElementById('resetConfirmBtn');
+        btn.textContent = 'Teruskan (1/2)';
+        openModal('resetModal');
+      };
+
+      window.confirmResetStep = function () {
+        const btn = document.getElementById('resetConfirmBtn');
+        if (resetStep === 1) {
+          resetStep = 2;
+          document.getElementById('resetDesc').textContent =
+            'Langkah 2/2: Pengesahan terakhir! Tindakan ini tidak boleh diundur.';
+          btn.textContent = 'Padam Semua (2/2)';
+          return;
+        }
+
+        state.completed = [];
+        state.history = [];
+        state.celebrated = [];
+        saveState();
+        renderSummary();
+        renderGrid();
+        closeModal('resetModal');
+        showToast('Tabung telah direset ke RM0');
+      };
+
+      window.openGuideModal = function () {
+        openModal('guideModal');
+      };
+
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      // Initialize
+      loadState();
+      renderSummary();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
